@@ -1,5 +1,8 @@
 # Infinite Technology ∞ Carburetor 🌀
 
+> Carburetor is a device that mixes air and fuel for internal combustion engines in the proper air–fuel ratio for combustion.
+`@Carburetor` annotation mixes auto-generated infrastructure code with user code - thus its name.
+
 ## Purpose
 
 Carburetor provides a foundation for other libraries (such as [Blackbox](https://github.com/INFINITE-TECHNOLOGY/BLACKBOX)) to automatically generate Groovy Semantic code based on Carburetor configuration and inject it into User code during the Compilation stage resulting in a possibility to intercept and interact with application run-time events:
@@ -36,6 +39,23 @@ Granularity of injected code can be defined by the user (programmer) up to:
 Carburetor-based annotations are applicable to:
 - Methods
 - Constructors
-- Classes (has same effect as to mark all methods and constructors in the class with same annotation)
+- Classes (has same effect as when all methods and constructors in the class are annotated with same annotation)
 
-#### 
+#### Carburetor levels
+
+Specify explicitly the needed level of logging code injection granularity by providing `carburetorLevel` parameter to Carburetor-based annotations:
+
+```groovy
+@CarburetorBasedAnnotation(carburetorLevel = CarburetorLevel.EXPRESSION)
+String foo() {
+    return "bar"
+}
+```
+
+There are 5 possible values for the `carburetorLevel` annotation parameter:
+
+- `CarburetorLevel.NONE` - method is unmodified
+- `CarburetorLevel.ERROR` - corresponds to Exception handling transformation
+- `CarburetorLevel.METHOD` - corresponds to Method transformation
+- `CarburetorLevel.STATEMENT` - enables Statement transformation in addition to `BlackBoxLevel.METHOD` effect
+- `CarburetorLevel.EXPRESSION` - enables Expression transformation in addition to `BlackBoxLevel.METHOD` and `CarburetorLevel.STATEMENT` effects
