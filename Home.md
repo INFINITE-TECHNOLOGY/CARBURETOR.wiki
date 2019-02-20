@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Carburetor provides a foundation for other libraries (such as [Blackbox](https://github.com/INFINITE-TECHNOLOGY/BLACKBOX)) to automatically generate Groovy Semantic code based on Carburetor configuration and inject it into User code during the Compilation stage resulting in a possibility to intercept and interact with application run-time events:
+Carburetor provides a foundation for other libraries (such as [Blackbox](https://github.com/INFINITE-TECHNOLOGY/BLACKBOX)) to automatically generate Groovy Semantic code based on Carburetor configuration and inject it into User code during the Compilation stage resulting in a possibility to intercept and interact with application run-time events including their corresponding compile-time metadata (class name, method name, line start, line end, column start, column end, ASTNode class name):
 
 - Method/constructor Start
 - Method Result return
