@@ -1,7 +1,7 @@
 # Infinite Technology ∞ Carburetor 🌀
 
 > Carburetor is a device that mixes air and fuel for internal combustion engines in the proper air–fuel ratio for combustion.
-`@Carburetor` annotation mixes auto-generated infrastructure code with user code - thus its name.
+`@Carburetor`-based annotations are mixing the auto-generated infrastructure code with user code - thus its name.
 
 ## Purpose
 
@@ -32,7 +32,7 @@ Granularity of injected code can be defined by the user (programmer) up to:
 
 ## Features
 
-### Code writing stage
+### Code writing phase
 
 #### Carburetor-based annotations
 
@@ -59,3 +59,34 @@ There are 5 possible values for the `carburetorLevel` annotation parameter:
 - `CarburetorLevel.METHOD` - corresponds to Method transformation
 - `CarburetorLevel.STATEMENT` - enables Statement transformation in addition to `BlackBoxLevel.METHOD` effect
 - `CarburetorLevel.EXPRESSION` - enables Expression transformation in addition to `BlackBoxLevel.METHOD` and `CarburetorLevel.STATEMENT` effects
+
+### Compilation phase
+
+During the compilation phase Carburetor performs transformation of methods and constructors having the `@Carburetor`-based annotation. As the result Method/Constructor code is modified having the additional statements added, while the method signatures and the actual functionality are preserved.
+
+#### Method transformation levels
+
+##### Error
+
+**Before:**
+```groovy
+@CarburetorBasedAnnotation(carburetorLevel = CarburetorLevel.ERROR)
+def test(String bar) {
+    bar
+}
+```
+
+**After:**
+```groovy
+def test(String bar) {
+    try {
+        bar 
+    } 
+    catch (java.lang.Exception automaticException) {
+        testEngine.methodException(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'), ['bar': bar ], automaticException)
+        throw automaticException 
+    } 
+    finally {
+    } 
+}
+```
