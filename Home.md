@@ -288,3 +288,65 @@ catch (java.lang.Exception automaticException) {
 finally { 
     testEngine.methodEnd(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'))} 
 ```
+
+### Runtime
+
+The injected/transformed code is taking it’s effect during runtime (execution) of user program.
+
+Both compile-time (line numbers, statement/expression names and other meta-data) and runtime (expression evaluation results, method results, their timestamps, exceptions, etc) are passed to Carburetor-based engine for subsequent handling.
+
+#### Carburetor Runtime Events
+
+Carburetor engine supports runtime events as per the below matrix:
+
+|Events\Levels|Error|Method (void)|Method (non-void)|Statement (normal)|Statement (control)|Expression (normal)|Expression (declaration)|
+|---|---|---|---|---|---|---|---|
+|Method Start||||||||
+|Method End||||||||
+|Method Exception||||||||
+|Statement Start||||||||
+|Statement End||||||||
+|Pre-process control statement||||||||
+|Execute Method||||||||
+|Handle method result||||||||
+|Expression Start||||||||
+|Expression End||||||||
+|Expression Evaluation||||||||
+|Handle expression result||||||||
+|Handle Exception||||||||
+
+###### Method Start
+
+|Carburetor level|Supports this runtime event?|
+|---|---|
+|Error|✖|
+|Method (void)|✔|
+|Method (non-void)|✔|
+|Statement (normal)|✔|
+|Statement (control)|✔|
+|Expression (normal)|✔|
+|Expression (declaration)|✔|
+
+###### Method End
+
+###### Method Exception
+
+###### Statement Start
+
+###### Statement End
+
+###### Pre-process control statement
+
+###### Execute Method
+
+###### Handle method result
+
+###### Expression Start
+
+###### Expression End
+
+###### Expression Evaluation
+
+###### Handle expression result
+
+###### Handle Exception
