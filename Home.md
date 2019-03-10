@@ -100,7 +100,7 @@ finally {
 
 > This is one of the key functionalities of Carburetor - in this scenario there is practically no performance impact on normal application execution - however if unhandled exception occurs - we are now automatically aware of the Method Arguments which caused the exception.
 
-##### `Method` level (void)
+##### `Method` level
 
 1. Method code is enclosed with Closure and Try/Catch statement
 2. Method code execution is preceded with handling of method arguments by Carburetor Engine
@@ -109,6 +109,8 @@ finally {
 5. Finally method execution completion is handled (by Carburetor Engine regardless of whether it is due to unhandled exception or Return statement)
 
 > Method arguments, result and exceptions are handled. Method code is not modified.
+
+###### Void methods
 
 Before:
 ```groovy
@@ -123,6 +125,32 @@ After:
 testEngine.methodStart(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'), ['bar': bar ])
 try {
     bar 
+} 
+catch (java.lang.Exception automaticException) {
+    testEngine.methodException(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'), ['bar': bar ], automaticException)
+    throw automaticException 
+} 
+finally { 
+    testEngine.methodEnd(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'))} 
+```
+
+###### Non-void methods
+
+Before:
+```groovy
+    @TestCarburetor(level = CarburetorLevel.METHOD)
+    def test(String bar) {
+        bar
+    }
+```
+
+After:
+```groovy
+testEngine.methodStart(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'), ['bar': bar ])
+try {
+    testEngine.executeMethod({ java.lang.Object itVariableReplacement0 ->
+        bar 
+    }, thisInstance)
 } 
 catch (java.lang.Exception automaticException) {
     testEngine.methodException(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'), ['bar': bar ], automaticException)
