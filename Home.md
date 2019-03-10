@@ -25,10 +25,10 @@ Carburetor provides a foundation for other libraries (such as [Blackbox](https:/
 Carburetor-based annotations inject a lot of implementation-specific infrastructure code (such as logging, profiling, security, etc) without affecting the user program logic.
 
 Granularity of injected code can be defined by the user (programmer) up to:
-- Method Exceptions logging (exception and causing method arguments are logged)
-- Method invocation logging (method arguments and result are logged)
-- Statement-level logging
-- Expression-level logging
+- Method Exceptions handling (exception and causing method arguments are handled)
+- Method invocation handling (method arguments and result are handled)
+- Statement-level handling
+- Expression-level handling
 
 ## Features
 
@@ -43,7 +43,7 @@ Carburetor-based annotations are applicable to:
 
 #### Carburetor levels
 
-Specify explicitly the needed level of logging code injection granularity by providing `carburetorLevel` parameter to Carburetor-based annotations:
+Specify explicitly the needed level of code injection granularity by providing `carburetorLevel` parameter to Carburetor-based annotations:
 
 ```groovy
 @CarburetorBasedAnnotation(carburetorLevel = CarburetorLevel.EXPRESSION)
