@@ -64,6 +64,13 @@ There are 5 possible values for the `carburetorLevel` annotation parameter:
 
 During the compilation phase Carburetor performs transformation of methods and constructors having the `@Carburetor`-based annotation. As the result Method/Constructor code is modified having the additional statements added, while the method signatures and the actual functionality are preserved.
 
+#### Class declarations
+
+Any class annotated with `@Carburetor`-based annotation (or having annotated methods/constructors) gets 3 additional declared fields:
+- `final transient public <Class Type> thisInstance = this` - reference to instance object
+- `final static transient public Class thisClass = this` - reference to class object in static context
+- `final static transient public CarburetorEngine testEngine = new CarburetorEngine().getEngine()` - Carburetor engine implementation (class and variable name will vary based on implementation).
+
 #### Method transformation levels
 
 ##### Error
