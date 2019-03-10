@@ -1,7 +1,7 @@
 # Infinite Technology ∞ Carburetor 🌀
 
 > Carburetor is a device that mixes air and fuel for internal combustion engines in the proper air–fuel ratio for combustion.
-`@Carburetor`-based annotations are mixing the auto-generated infrastructure code with user code - thus its name.
+`@Carburetor`-based annotations are mixing the auto-generated "infrastructural" code with the user code - thus its name.
 
 ## Purpose
 
@@ -62,8 +62,6 @@ There are 5 possible values for the `carburetorLevel` annotation parameter:
 
 ### Compilation phase
 
-During the compilation phase Carburetor performs transformation of methods and constructors having the `@Carburetor`-based annotation. As the result Method/Constructor code is modified having the additional statements added, while the method signatures and the actual functionality are preserved.
-
 #### Class declarations
 
 Any class annotated with `@Carburetor`-based annotation (or having annotated methods/constructors) gets 3 additional declared fields:
@@ -73,27 +71,51 @@ Any class annotated with `@Carburetor`-based annotation (or having annotated met
 
 #### Method transformation levels
 
-##### Error
+During the compilation phase Carburetor performs transformation of methods and constructors having the `@Carburetor`-based annotation. As the result Method/Constructor code is modified having the additional statements added, while the method signatures and the actual functionality are preserved.
 
-**Before:**
+##### `Error` level
+
+Before:
 ```groovy
-@CarburetorBasedAnnotation(carburetorLevel = CarburetorLevel.ERROR)
-def test(String bar) {
-    bar
-}
+    @TestCarburetor(level = CarburetorLevel.ERROR)
+    def test(String bar) {
+        bar
+    }
 ```
 
-**After:**
+After:
 ```groovy
-def test(String bar) {
-    try {
-        bar 
-    } 
-    catch (java.lang.Exception automaticException) {
-        testEngine.methodException(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'), ['bar': bar ], automaticException)
-        throw automaticException 
-    } 
-    finally {
-    } 
-}
+try {
+    bar 
+} 
+catch (java.lang.Exception automaticException) {
+    testEngine.methodException(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'), ['bar': bar ], automaticException)
+    throw automaticException 
+} 
+finally { 
+} 
+```
+
+##### `Method` level (void)
+
+Before:
+```groovy
+    @TestCarburetor(level = CarburetorLevel.METHOD)
+    void test(String bar) {
+        bar
+    }
+```
+
+After:
+```groovy
+testEngine.methodStart(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'), ['bar': bar ])
+try {
+    bar 
+} 
+catch (java.lang.Exception automaticException) {
+    testEngine.methodException(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'), ['bar': bar ], automaticException)
+    throw automaticException 
+} 
+finally { 
+    testEngine.methodEnd(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'))} 
 ```
