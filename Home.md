@@ -102,6 +102,14 @@ finally {
 
 ##### `Method` level (void)
 
+1. Method code is enclosed with Closure and Try/Catch statement
+2. Method code execution is preceded with handling of method arguments by Carburetor Engine
+3. Method code closure is passed to "executeMethod" which logs method result
+4. Any exception is handled by Carburetor Engine
+5. Finally method execution completion is handled (by Carburetor Engine regardless of whether it is due to unhandled exception or Return statement)
+
+> Method arguments, result and exceptions are handled. Method code is not modified.
+
 Before:
 ```groovy
     @TestCarburetor(level = CarburetorLevel.METHOD)
