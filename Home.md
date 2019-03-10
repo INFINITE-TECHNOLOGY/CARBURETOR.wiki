@@ -104,7 +104,7 @@ finally {
 
 1. Method code is enclosed with Closure and Try/Catch statement
 2. Method code execution is preceded with handling of method arguments by Carburetor Engine
-3. Method code closure is passed to "executeMethod" which logs method result
+3. Method code closure is passed to "executeMethod" which handles method result
 4. Any exception is handled by Carburetor Engine
 5. Finally method execution completion is handled (by Carburetor Engine regardless of whether it is due to unhandled exception or Return statement)
 
@@ -245,7 +245,7 @@ Before:
     }
 ```
 
-After
+After:
 ```groovy
 testEngine.methodStart(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'), ['bar2': bar2 ])
 try {
@@ -301,19 +301,19 @@ Carburetor engine supports runtime events as per the below matrix:
 
 |Events\Levels|Error|Method (void)|Method (non-void)|Statement (normal)|Statement (control)|Expression (normal)|Expression (declaration)|
 |---|---|---|---|---|---|---|---|
-|Method Start||||||||
-|Method End||||||||
-|Method Exception||||||||
-|Statement Start||||||||
-|Statement End||||||||
-|Pre-process control statement||||||||
-|Execute Method||||||||
-|Handle method result||||||||
-|Expression Start||||||||
-|Expression End||||||||
-|Expression Evaluation||||||||
-|Handle expression result||||||||
-|Handle Exception||||||||
+|Method Start|✖|✔|✔|✔|✔|✔|✔|
+|Method End|✖|✔|✔|✔|✔|✔|✔|
+|Method Exception|✔|✔|✔|✔|✔|✔|✔|
+|Statement Start|✖|✖|✖|✔|✖|✖|✖|
+|Statement End|✖|✖|✖|✔|✖|✖|✖|
+|Pre-process control statement|✖|✖|✖|✖|✔|✖|✖|
+|Execute Method|✖|✖|✔|✖|✖|✖|✖|
+|Handle method result|✖|✖|✔|✖|✖|✖|✖|
+|Expression Start|✖|✖|✖|✖|✖|✔|✔|
+|Expression End|✖|✖|✖|✖|✖|✔|✔|
+|Expression Evaluation|✖|✖|✖|✖|✖|✔|✖|
+|Handle expression result|✖|✖|✖|✖|✖|✔|✖|
+|Handle Exception|✖|✖|✖|✖|✖|✔|✖|
 
 ###### Method Start
 
