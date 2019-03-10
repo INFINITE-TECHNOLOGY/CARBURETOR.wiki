@@ -315,6 +315,29 @@ Carburetor engine supports runtime events as per the below matrix:
 |Handle expression result|✖|✖|✖|✖|✖|✔|✖|
 |Handle Exception|✖|✖|✖|✖|✖|✔|✖|
 
+Note: the below 3 events do not require mandatory support in Carburetor implementations, as they are already having default behavior in Carburetor Engine:
+- Pre-process control statement
+- Execute Method
+- Expression Evaluation
+
+All other events require mandatory support in Carburetor implementations; complete matrix is shown below:
+
+|Events|Requires implementation?|
+|---|---|
+|Method Start|✔|
+|Method End|✔|
+|Method Exception|✔|
+|Statement Start|✔|
+|Statement End|✔|
+|Pre-process control statement|✖|
+|Execute Method|✖|
+|Handle method result|✔|
+|Expression Start|✔|
+|Expression End|✔|
+|Expression Evaluation|✖|
+|Handle expression result|✔|
+|Handle Exception|✔|
+
 ###### Method Start
 
 |Carburetor level|Supports this runtime event?|
