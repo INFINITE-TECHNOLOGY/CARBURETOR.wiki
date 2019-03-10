@@ -159,3 +159,63 @@ catch (java.lang.Exception automaticException) {
 finally { 
     testEngine.methodEnd(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'))} 
 ```
+
+##### `Statement` level
+
+- Carburetor level "STATEMENT" has same effect as "METHOD", however it additionally transforms the method code.
+- The statements within the method are transformed according to Carburetor transformation rules, adding handling to method execution flow (statement-wise) while preserving the original functionality of the method code.
+
+###### Normal statements (non-control statements)
+
+Before:
+```groovy
+    @TestCarburetor(level = CarburetorLevel.STATEMENT)
+    void test(String bar) {
+        if (true) {}
+    }
+```
+
+After:
+```groovy
+testEngine.methodStart(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(10, 13, 5, 6, 'Foo', 'test'), ['bar': bar ])
+try {
+    testEngine.statementStart(new io.infinite.supplies.ast.metadata.MetaDataStatement('IfStatement', 12, 12, 9, 21, 'test', 'Foo'))
+    if (true) {
+    } else {
+    }
+    testEngine.statementEnd(new io.infinite.supplies.ast.metadata.MetaDataStatement('IfStatement', 12, 12, 9, 21, 'test', 'Foo'))
+} 
+catch (java.lang.Exception automaticException) {
+    testEngine.methodException(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(10, 13, 5, 6, 'Foo', 'test'), ['bar': bar ], automaticException)
+    throw automaticException 
+} 
+finally { 
+    testEngine.methodEnd(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(10, 13, 5, 6, 'Foo', 'test'))} 
+```
+
+###### Control statements
+
+Before:
+```groovy
+    @TestCarburetor(level = CarburetorLevel.STATEMENT)
+    def test(String bar) {
+        return bar
+    }
+```
+
+After:
+```groovy
+testEngine.methodStart(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(10, 13, 5, 6, 'Foo', 'test'), ['bar': bar ])
+try {
+    testEngine.executeMethod({ java.lang.Object itVariableReplacement0 ->
+        testEngine.preprocessControlStatement(new io.infinite.supplies.ast.metadata.MetaDataStatement('ReturnStatement', 12, 12, 9, 19, 'test', 'Foo'))
+        return bar 
+    }, thisInstance)
+} 
+catch (java.lang.Exception automaticException) {
+    testEngine.methodException(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(10, 13, 5, 6, 'Foo', 'test'), ['bar': bar ], automaticException)
+    throw automaticException 
+} 
+finally { 
+    testEngine.methodEnd(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(10, 13, 5, 6, 'Foo', 'test'))} 
+```
