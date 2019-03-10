@@ -201,7 +201,7 @@ Control statements include:
 - break
 - throw
 
-Control statements are handled differently from normal statements, because they directly affect the execution stack flow, therefore such statements should be fully handled by Carburetor engine before executing the control statement itself, as there is no guarantee that any subsequent code (including any Carburetor handling code) will be reached.
+Control statements are handled differently from normal statements, because they directly affect the flow of execution stack, therefore such statements should be fully handled by Carburetor engine before executing the control statement itself, as there is no guarantee that any subsequent code (including any Carburetor handling code) will be reached.
 
 Before:
 ```groovy
@@ -226,4 +226,65 @@ catch (java.lang.Exception automaticException) {
 } 
 finally { 
     testEngine.methodEnd(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(10, 13, 5, 6, 'Foo', 'test'))} 
+```
+
+##### `Expression` level
+
+- Carburetor level "EXPRESSION" has same effect as "STATEMENT", however it additionally transforms the expressions within the method
+- The expressions within the method are transformed according to Carburetor transformation rules, adding handling to method execution flow (expression-wise) while preserving the original functionality of the method code.
+
+> This helps to handle the expression evaluation results and have an exhaustive runtime data for methods having Carburetor annotation.
+
+###### Non-declaration expressions
+
+Before:
+```groovy
+    @TestCarburetor(level = CarburetorLevel.EXPRESSION)
+    void test(String bar2) {
+        def foo = bar()
+    }
+```
+
+After
+```groovy
+testEngine.methodStart(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'), ['bar2': bar2 ])
+try {
+    testEngine.expressionStart(new io.infinite.supplies.ast.metadata.MetaDataExpression('DeclarationExpression', 'java.lang.Object foo = this.bar()', 10, 10, 9, 24, 'test', 'Foo'))java.lang.Object foo = testEngine.expressionEvaluation(new io.infinite.supplies.ast.metadata.MetaDataExpression('MethodCallExpression', 'this.bar()', 10, 10, 19, 24, 'test', 'Foo'), { java.lang.Object itVariableReplacement1 ->
+        return testEngine.expressionEvaluation(new io.infinite.supplies.ast.metadata.MetaDataExpression('VariableExpression', 'this ', -1, -1, -1, -1, 'test', 'Foo'), { java.lang.Object itVariableReplacement0 ->
+            return this 
+        }, thisInstance).bar()
+    }, thisInstance)testEngine.expressionEnd(new io.infinite.supplies.ast.metadata.MetaDataExpression('DeclarationExpression', 'java.lang.Object foo = this.bar()', 10, 10, 9, 24, 'test', 'Foo'))
+} 
+catch (java.lang.Exception automaticException) {
+    testEngine.methodException(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'), ['bar2': bar2 ], automaticException)
+    throw automaticException 
+} 
+finally { 
+    testEngine.methodEnd(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'))} 
+```
+
+###### Declaration expressions
+
+Declaration expressions are handled differently from normal expressions, as they affect the variable scope of the code, and thus can't be enclosed into closure like normal expressions - this will make the variable invisible and invalidate the original code.
+
+Before:
+```groovy
+    @TestCarburetor(level = CarburetorLevel.EXPRESSION)
+    void test(String bar) {
+        def foo
+    }
+```
+
+After:
+```groovy
+testEngine.methodStart(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'), ['bar': bar ])
+try {
+    testEngine.expressionStart(new io.infinite.supplies.ast.metadata.MetaDataExpression('DeclarationExpression', 'java.lang.Object foo ', 10, 10, 9, 16, 'test', 'Foo'))java.lang.Object foo testEngine.expressionEnd(new io.infinite.supplies.ast.metadata.MetaDataExpression('DeclarationExpression', 'java.lang.Object foo ', 10, 10, 9, 16, 'test', 'Foo'))
+} 
+catch (java.lang.Exception automaticException) {
+    testEngine.methodException(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'), ['bar': bar ], automaticException)
+    throw automaticException 
+} 
+finally { 
+    testEngine.methodEnd(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'))} 
 ```
