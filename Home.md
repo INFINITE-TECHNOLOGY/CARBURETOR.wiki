@@ -195,6 +195,14 @@ finally {
 
 ###### Control statements
 
+Control statements include:
+- return
+- continue
+- break
+- throw
+
+Control statements are handled differently from normal statements, because they directly affect the execution stack flow, therefore such statements should be fully handled by Carburetor engine before executing the control statement itself, as there is no guarantee that any subsequent code (including any Carburetor handling code) will be reached.
+
 Before:
 ```groovy
     @TestCarburetor(level = CarburetorLevel.STATEMENT)
