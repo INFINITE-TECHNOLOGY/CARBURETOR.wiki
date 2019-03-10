@@ -75,6 +75,8 @@ During the compilation phase Carburetor performs transformation of methods and c
 
 ##### `Error` level
 
+Method code is enclosed into Try/Catch statement and in case exception happens during execution of method code - it is passed to corresponding Carburetor engine handling method, along with the method arguments that caused the exception.
+
 Before:
 ```groovy
     @TestCarburetor(level = CarburetorLevel.ERROR)
@@ -95,6 +97,8 @@ catch (java.lang.Exception automaticException) {
 finally { 
 } 
 ```
+
+> This is one of the key functionalities of Carburetor - in this scenario there is practically no performance impact on normal application execution - however if unhandled exception occurs - we are now automatically aware of the Method Arguments which caused the exception.
 
 ##### `Method` level (void)
 
