@@ -293,7 +293,7 @@ finally {
 |CatchStatement|✔|code||
 
 
-##### `Expression` level
+##### `Expression`-level transformation
 
 - Carburetor level "EXPRESSION" has same effect as "STATEMENT", however it additionally transforms the expressions within the method
 - The expressions within the method are transformed according to Carburetor transformation rules, adding handling to method execution flow (expression-wise) while preserving the original functionality of the method code.
@@ -332,6 +332,24 @@ finally {
 
 Declaration expressions are handled differently from normal expressions, as they affect the variable scope of the code, and thus can't be enclosed into closure like normal expressions - this will make the variable invisible and invalidate the original code.
 
+DeclarationExpression is not wrapped into MethodCallExpression - it is rather transformed into ListOfExpressionsExpression having the below expressions:
+* Injected code (MethodCallExpression)
+* Self expression after child nodes transformations
+* Injected code (MethodCallExpression)
+  * leftExpression of declaration is never transformed
+
+> ❗ Furthermore - leftExpression of DeclarationExpression is not visited. This is the only case when BlackBox AST traversing is terminated prematurely.
+
+* Right expression is transformed
+* Usage of ListOfExpressionsExpression is a hack
+  * it works in similar way to BlockStatement - however such usage is "undocumented feature" of Groovy AST
+
+> ❇ `Q`: Why do we inject code only for DeclarationExpression (by adding expressions into ListOfExpressionsExpression) and replace other Expressions with MethodCall expression?<br/>
+`A`: Declaration expression does not evaluate itself to object and can’t be replaced with MethodCall expression.
+
+> ❗ VariableScopeVisitor must be able to declare the variable after BlackBox transformation into the same branch of variable scopes.
+Thus we have to surround DeclarationExpression with injected code (MethodCall expressions) and replace it with ListOfExpressionsExpression.
+
 Before:
 ```groovy
     @TestCarburetor(level = CarburetorLevel.EXPRESSION)
@@ -353,6 +371,38 @@ catch (java.lang.Exception automaticException) {
 finally { 
     testEngine.methodEnd(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'))} 
 ```
+
+###### Expression transformation rules
+
+|Expression Class|Is transformed?|Children transformation|Comments|
+|---|---|---|---|
+|EmptyExpression|✖|||
+|MapEntryExpression|✖|keyExpression<br/>keyExpression||
+|ArgumentListExpression|✖|||
+|DeclarationExpression|✔|rightExpression||
+|BinaryExpression|✔|rightExpression<br/>leftExpression (only when operation is not "Assignment" ("="))||
+|BitwiseNegationExpression|✔|expression||
+|NotExpression|✔|expression||
+|BooleanExpression|✔|expression||
+|CastExpression|✔|expression||
+|ConstructorCallExpression|✔|arguments|Special ConstructorCallExpressions (isSpecialCall - e.g. super, this) are excluded from standard transformation into a MethodCallExpression as they do not have a method target.|
+|MethodPointerExpression|✔|expression<br/>methodName||
+|AttributeExpression|✔|objectExpression<br/>property||
+|PropertyExpression|✔|objectExpression<br/>property||
+|RangeExpression|✔|from<br/>to||
+|SpreadExpression|✔|expression||
+|SpreadMapExpression|✔|expression||
+|StaticMethodCallExpression|✔|arguments||
+|ElvisOperatorExpression|✔|trueExpression<br/>falseExpression||
+|TernaryExpression|✔|booleanExpression<br/>trueExpression<br/>falseExpression||
+|UnaryMinusExpression|✔|expression||
+|UnaryPlusExpression|✔|expression||
+|ConstantExpression|✔|n/a||
+|ClassExpression|✔|n/a||
+|VariableExpression|✔|n/a|"Super" variable expression are not transformed|
+|FieldExpression|✔|n/a||
+|GStringExpression|✔|Values||
+|ClosureListExpression|✔|Expressions||
 
 ### Runtime
 
