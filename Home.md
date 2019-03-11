@@ -316,6 +316,8 @@ Carburetor engine supports runtime events as per the below matrix:
 
 ###### Method Start
 
+Allows to capture Method meta-data as well as runtime method invocation arguments.
+
 |Carburetor level|Supports this runtime event?|
 |---|---|
 |Error|✖|
@@ -325,6 +327,8 @@ Carburetor engine supports runtime events as per the below matrix:
 
 ###### Method End
 
+Captures only Method meta-data.
+
 |Carburetor level|Supports this runtime event?|
 |---|---|
 |Error|✖|
@@ -333,6 +337,8 @@ Carburetor engine supports runtime events as per the below matrix:
 |Expression|✔|
 
 ###### Handle method result
+
+Captures only Object returned by the method.
 
 > Only for non-void methods
 
@@ -345,6 +351,8 @@ Carburetor engine supports runtime events as per the below matrix:
 
 ###### Method Exception
 
+Captures Method meta-data, runtime method invocation arguments and the actual exception thrown within the method.
+
 |Carburetor level|Supports this runtime event?|
 |---|---|
 |Error|✔|
@@ -353,6 +361,8 @@ Carburetor engine supports runtime events as per the below matrix:
 |Expression|✔|
 
 ###### Statement Start
+
+Captures Statement meta-data.
 
 |Carburetor level|Supports this runtime event?|
 |---|---|
@@ -363,6 +373,8 @@ Carburetor engine supports runtime events as per the below matrix:
 
 ###### Statement End
 
+Captures statement meta-data.
+
 |Carburetor level|Supports this runtime event?|
 |---|---|
 |Error|✖|
@@ -371,6 +383,8 @@ Carburetor engine supports runtime events as per the below matrix:
 |Expression|✔|
 
 ###### Expression Start
+
+Captures Expression meta-data.
 
 |Carburetor level|Supports this runtime event?|
 |---|---|
@@ -381,6 +395,8 @@ Carburetor engine supports runtime events as per the below matrix:
 
 ###### Expression End
 
+Captures Expression meta-data.
+
 |Carburetor level|Supports this runtime event?|
 |---|---|
 |Error|✖|
@@ -389,6 +405,8 @@ Carburetor engine supports runtime events as per the below matrix:
 |Expression|✔|
 
 ###### Handle expression result
+
+Captures an object to which the expression has been evaluated.
 
 > Only for non-declaration expressions
 
@@ -400,6 +418,8 @@ Carburetor engine supports runtime events as per the below matrix:
 |Expression|✔|
 
 ###### Handle expression exception
+
+Captures exception thrown during expression evaluation, as well as Expression meta-data.
 
 > Only for non-declaration expressions
 
