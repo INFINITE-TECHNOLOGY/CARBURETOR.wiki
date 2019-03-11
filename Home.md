@@ -1,7 +1,7 @@
 # Infinite Technology ∞ Carburetor 🌀
 
-> Carburetor is a device that mixes air and fuel for internal combustion engines in the proper air–fuel ratio for combustion.
-`@Carburetor`-based annotations are mixing the auto-generated "infrastructural" code with the user code - thus its name.
+> **`Carburetor`** is a device that mixes air and fuel for internal combustion engines in the proper air–fuel ratio for combustion.<br/>
+**`@Carburetor`**-based annotations are mixing the auto-generated "infrastructural" code with the user code - thus its name.
 
 ## Purpose
 
