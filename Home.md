@@ -447,3 +447,19 @@ Captures exception thrown during expression evaluation, as well as Expression me
 |Method|✖|
 |Statement|✖|
 |Expression|✔|
+
+## Principles
+
+Carburetor-based end-user solutions must follow the below principles:
+
+### Code consistency
+
+Code is being transformed by Carburetor-based Annotations during SEMANTIC_ANALYSIS Groovy compiler phase.
+The resulting transformed code should be semantically and syntactically valid and it should successfully pass the subsequent compilation phases.
+
+In simple words - Carburetor-based transformations should not produce code which won’t compile.
+
+### Code equivalency
+
+Since Carburetor-based Annotations are performing transformation of user code, as a base principle of transformation it needs to ensure that the transformed code is equivalent to the initial user code in terms of its actual functionality excluding the additional injected logging code.
+This principle should guarantee that `@Carburetor`-based annotation can be safely added to any existing or new Groovy methods and constructors, minimizing risk of regression issues.
