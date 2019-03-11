@@ -299,30 +299,27 @@ Both compile-time (line numbers, statement/expression names and other meta-data)
 
 Carburetor engine supports runtime events as per the below matrix:
 
-|Events\Levels|Error|Method (void)|Method (non-void)|Statement (normal)|Statement (control)|Expression (normal)|Expression (declaration)|
-|---|---|---|---|---|---|---|---|
-|Method Start|✖|✔|✔|✔|✔|✔|✔|
-|Method End|✖|✔|✔|✔|✔|✔|✔|
-|Method Exception|✔|✔|✔|✔|✔|✔|✔|
-|Statement Start|✖|✖|✖|✔|✖|✖|✖|
-|Statement End|✖|✖|✖|✔|✖|✖|✖|
-|Handle method result|✖|✖|✔|✖|✖|✖|✖|
-|Expression Start|✖|✖|✖|✖|✖|✔|✔|
-|Expression End|✖|✖|✖|✖|✖|✔|✔|
-|Handle expression result|✖|✖|✖|✖|✖|✔|✖|
-|Handle Exception|✖|✖|✖|✖|✖|✔|✖|
+|Events\Levels|Error|Method|Statement|Statement|Expression|Expression|
+|---|---|---|---|---|---|---|
+|Method Start|✖|✔|✔|✔|✔|✔|
+|Method End|✖|✔|✔|✔|✔|✔|
+|Method Exception|✔|✔|✔|✔|✔|✔|
+|Statement Start|✖|✖|✖|✔|✖|✖|
+|Statement End|✖|✖|✖|✔|✖|✖|
+|Handle method result|✖|✖|✔ (except void methods)|✖|✖|✖|
+|Expression Start|✖|✖|✖|✖|✖|✔|
+|Expression End|✖|✖|✖|✖|✖|✔|
+|Handle expression result|✖|✖|✖|✖|✖|✔ (except declaration expressions)|
+|Handle Exception|✖|✖|✖|✖|✖|✔ (except declaration expressions)|
 
 ###### Method Start
 
 |Carburetor level|Supports this runtime event?|
 |---|---|
 |Error|✖|
-|Method (void)|✔|
-|Method (non-void)|✔|
-|Statement (normal)|✔|
-|Statement (control)|✔|
-|Expression (normal)|✔|
-|Expression (declaration)|✔|
+|Method|✔|
+|Statement|✔|
+|Expression|✔|
 
 ###### Method End
 
