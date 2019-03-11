@@ -303,12 +303,12 @@ Carburetor engine supports runtime events as per the below matrix:
 
 |Events\Levels|Error|Method|Statement|Statement|Expression|
 |---|---|---|---|---|---|
+|Method Exception|✔|✔|✔|✔|✔|
 |Method Start|✖|✔|✔|✔|✔|
 |Method End|✖|✔|✔|✔|✔|
-|Method Exception|✔|✔|✔|✔|✔|
+|Handle method result (except void methods)|✖|✖|✔|✔|✔|
 |Statement Start|✖|✖|✖|✔|✔|
 |Statement End|✖|✖|✖|✔|✔|
-|Handle method result (except void methods)|✖|✖|✔|✔|✔|
 |Expression Start|✖|✖|✖|✖|✔|
 |Expression End|✖|✖|✖|✖|✔|
 |Handle expression result (except declaration expressions)|✖|✖|✖|✖|✔|
