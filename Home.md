@@ -45,10 +45,10 @@ Carburetor-based annotations are applicable to:
 
 #### Carburetor levels
 
-Specify explicitly the needed level of code injection granularity by providing `carburetorLevel` parameter to Carburetor-based annotations:
+Specify explicitly the needed level of code injection granularity by providing `level` parameter to Carburetor-based annotations:
 
 ```groovy
-@CarburetorBasedAnnotation(carburetorLevel = CarburetorLevel.EXPRESSION)
+@CarburetorBasedAnnotation(level = CarburetorLevel.EXPRESSION)
 String foo() {
     return "bar"
 }
@@ -63,6 +63,24 @@ There are 5 possible values for the `carburetorLevel` annotation parameter:
 - `CarburetorLevel.EXPRESSION` - enables Expression transformation in addition to `BlackBoxLevel.METHOD` and `CarburetorLevel.STATEMENT` effects
 
 ### Compilation phase
+
+#### Default Carburetor Level
+
+When `@Carburetor`-based annotation omits specific value of `level` parameter, default value `ERROR` is used.
+
+However it is possible to externalize configuration of this global default level, by placing `Carburetor.json` file into the home directory of the compiler.
+
+`Carburetor.json` has the following structure:
+- `defaultLevel` - global default level for all Carburetor-based annotations within the build
+- `levelsByImplementingClass` - it is possible to individually specify default level for specific class implementing Carburetor transformation (e.g. `io.infinite.carburetor.TestTransformation`).
+
+##### Sample `Carburetor.json`
+
+```json
+{
+    "defaultLevel": "EXPRESSION"
+}
+```
 
 #### Class declarations
 
