@@ -89,13 +89,18 @@ Any class annotated with `@Carburetor`-based annotation (or having annotated met
 - `final static transient public Class thisClass = this` - reference to class object in static context
 - `final static transient public CarburetorEngine testEngine = new CarburetorEngine().getEngine()` - Carburetor engine implementation (class and variable name will vary based on implementation).
 
-#### Method transformation levels
+#### Transformation rules
 
 During the compilation phase Carburetor performs transformation of methods and constructors having the `@Carburetor`-based annotation. As the result Method/Constructor code is modified having the additional statements added, while the method signatures and the actual functionality are preserved.
 
-##### `Error` level
+Carburetor follows a clearly defined set of code transformation rules.
+All Groovy AST Statements and Expressions are subject for transformation using these rules, depending on Carburetor level.
+
+##### `Error`-level transformation
 
 Method code is enclosed into Try/Catch statement and in case exception happens during execution of method code - it is passed to corresponding Carburetor engine handling method, along with the method arguments that caused the exception.
+
+###### Example
 
 Before:
 ```groovy
@@ -119,6 +124,25 @@ finally {
 ```
 
 > This is one of the key functionalities of Carburetor - in this scenario there is practically no performance impact on normal application execution - however if unhandled exception occurs - we are now automatically aware of the Method Arguments which caused the exception.
+
+###### Transformation template
+
+```groovy
+try {
+    <original Method Code> (1)
+} 
+catch (java.lang.Exception automaticException) {
+    testEngine.methodException(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(<Method meta-data>), [<Method arguments map>], automaticException) (2)
+    throw automaticException 
+}
+```
+
+1. Unmodified original method code
+2. Method Exception handling, capturing Method meta-data, exception and method invocation arguments. Method meta-data includes:
+    * Method line and column start and end positions
+    * Method declaring class name and method name
+
+> `visit` method is not called on method code and the AST traversing/transformation terminates at this stage
 
 ##### `Method` level
 
@@ -463,3 +487,4 @@ In simple words - Carburetor-based transformations should not produce code which
 
 Since Carburetor-based Annotations are performing transformation of user code, as a base principle of transformation it needs to ensure that the transformed code is equivalent to the initial user code in terms of its actual functionality excluding the additional injected logging code.
 This principle should guarantee that `@Carburetor`-based annotation can be safely added to any existing or new Groovy methods and constructors, minimizing risk of regression issues.
+
