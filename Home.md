@@ -611,6 +611,7 @@ Groovy static compilation is supported not in all Carburetor levels as shown at 
 ## Usage
 
 Carburetor is hosted in JCenter via Bintray:
+
 [ ![Download](https://api.bintray.com/packages/infinite-technology/m2/carburetor/images/download.svg) ](https://bintray.com/infinite-technology/m2/carburetor/_latestVersion)
 
 End-user Carburetor implementations should follow the below conventions.
