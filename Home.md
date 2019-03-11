@@ -192,7 +192,17 @@ finally {
 4. Any exception is handled by Carburetor Engine
 5. Finally method execution completion is handled (by Carburetor Engine regardless of whether it is due to unhandled exception or Return statement)
 
-##### `Statement` level
+> `visit` method is NOT called on method code and the AST traversing/transformation terminates at this stage
+
+###### Constructors transformation
+
+Constructors are transformed in similar way to normal methods, with the below exception:
+
+> ❗ Due to Java platform rules, those Constructors having "super" constructor call should have it as a 1st statement/expression in the code of such Constructors. There are no exceptions possible for this rule and therefore it is impossible to inject any logging/other code before the "super" constructor is being called.
+Due to this reason, Constructors having "super" call are treated differently in Carburetor: the "super" call is extracted and placed as first statement of transformed constructor code.
+The code subsequent to the "super" call is transformed using standard Method transformation.
+
+##### `Statement`-level transformation
 
 - Carburetor level "STATEMENT" has same effect as "METHOD", however it additionally transforms the method code.
 - The statements within the method are transformed according to Carburetor transformation rules, adding handling to method execution flow (statement-wise) while preserving the original functionality of the method code.
@@ -259,6 +269,29 @@ catch (java.lang.Exception automaticException) {
 finally { 
     testEngine.methodEnd(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(10, 13, 5, 6, 'Foo', 'test'))} 
 ```
+
+###### Statement transformation rules
+
+|Statement Class|Transformed?|Children transformation|Comments|
+|---|---|---|---|
+|BlockStatement|✔|statements||
+|ForStatement|✔|collectionExpression<br/>loopBlock||
+|WhileStatement|✔|booleanExpression<br/>loopBlock||
+|DoWhileStatement|✔|booleanExpression<br/>loopBlock||
+|IfStatement|✔|booleanExpression<br/>ifBlock<br/>elseBlock||
+|ExpressionStatement|✔|expression||
+|ReturnStatement|✔|expression|Control statement transformation; Child Expression is transformed only non-void methods|
+|AssertStatement|✔|booleanExpression<br/>messageExpression||
+|TryCatchStatement|✔|tryStatement<br/>code (catchStatements)<br/>finallyStatement|All catch statements are transformed|
+|EmptyStatement|✖|||
+|SwitchStatement|✔|expression<br/>code (switchStatements)<br/>defaultStatement||
+|CaseStatement|✔|expression<br/>code|All case statements are transformed|
+|BreakStatement|✔||Control statement transformation|
+|ContinueStatement|✔||Control statement transformation|
+|SynchronizedStatement|✔|expression<br/>code||
+|ThrowStatement|✔|expression|Control statement transformation|
+|CatchStatement|✔|code||
+
 
 ##### `Expression` level
 
@@ -473,6 +506,6 @@ In simple words - Carburetor-based transformations should not produce code which
 
 ### Code equivalency
 
-Since Carburetor-based Annotations are performing transformation of user code, as a base principle of transformation it needs to ensure that the transformed code is equivalent to the initial user code in terms of its actual functionality excluding the additional injected logging code.
+Since Carburetor-based Annotations are performing transformation of user code, as a base principle of transformation it needs to ensure that the transformed code is equivalent to the initial user code in terms of its actual functionality excluding the additional injected code.
 This principle should guarantee that `@Carburetor`-based annotation can be safely added to any existing or new Groovy methods and constructors, minimizing risk of regression issues.
 
