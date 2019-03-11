@@ -559,3 +559,73 @@ In simple words - Carburetor-based transformations should not produce code which
 Since Carburetor-based Annotations are performing transformation of user code, as a base principle of transformation it needs to ensure that the transformed code is equivalent to the initial user code in terms of its actual functionality excluding the additional injected code.
 This principle should guarantee that `@Carburetor`-based annotation can be safely added to any existing or new Groovy methods and constructors, minimizing risk of regression issues.
 
+## Risks
+
+### Performance
+
+#### Closure usage
+
+Non-void methods and expressions are enclosed into Groovy Closures and executed using "call()" method.
+
+Therefore Carburetor performance is dependent on Closure execution performance in Groovy.
+
+#### Code volume burst
+
+Carburetor levels `Statement` and `Expression` add a significant amount of additional code.
+
+The code base volume tends to grow exponentially in this situation.
+
+Therefore it slows down the execution of business-functionality and is recommended only to be used in Test builds/environments and for debugging.
+
+### Security
+
+#### Sensitive data exposure
+
+Sensitive data such as Cardholder data, passwords and personal data becomes exposed to Carburetor Engine API.
+
+#### Public injected fields
+
+Due to the reasons of maintaining compatibility with Spring Boot, fields injected into Classes using Carburetor annotations are public.
+
+#### Test coverage and code disruption
+
+Carburetor is traversing and transforming whole AST of User code.
+
+Any violation of Code equivalency principle due to bug in Carburetor can cause catastrophic damage.
+
+This is especially actual since the Carburetor annotation addition is subtle in terms of regression impact analysis.
+
+## Limitations
+
+### `@CompileStatic` support
+
+Groovy static compilation is supported not in all Carburetor levels as shown at the below matrix:
+
+|Carburetor level|Is CompileStatic supported?|
+|---|---|
+|Error|✔|
+|Method|✔|
+|Statement|✖|
+|Expression|✖|
+
+## Usage
+
+End-user Carburetor implementations should follow the below conventions.
+
+### Annotation
+
+Target: Method, Constructor, Type.
+
+Field: mandatory to have field `level` with type `CarburetorLevel`.
+
+### Transformation class
+
+Should extend and implement abstract methods of `io.infinite.carburetor.CarburetorTransformation`.
+
+Recommended phase: `SEMANTIC_ANALYSIS`
+
+### Engine class
+
+Should extend and implement abstract methods of `io.infinite.carburetor.CarburetorEngine`.
+
+Should declare `getInstance()` method (with arguments as per Transformation Class implementation).
