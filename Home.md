@@ -306,13 +306,13 @@ Carburetor engine supports runtime events as per the below matrix:
 |Method Start|✖|✔|✔|✔|✔|
 |Method End|✖|✔|✔|✔|✔|
 |Method Exception|✔|✔|✔|✔|✔|
-|Statement Start|✖|✖|✖|✔|✖|
-|Statement End|✖|✖|✖|✔|✖|
-|Handle method result|✖|✖|✔ (except void methods)|✖|✖|
+|Statement Start|✖|✖|✖|✔|✔|
+|Statement End|✖|✖|✖|✔|✔|
+|Handle method result (except void methods)|✖|✖|✔|✔|✔|
 |Expression Start|✖|✖|✖|✖|✔|
 |Expression End|✖|✖|✖|✖|✔|
-|Handle expression result|✖|✖|✖|✖|✔ (except declaration expressions)|
-|Handle Exception|✖|✖|✖|✖|✔ (except declaration expressions)|
+|Handle expression result (except declaration expressions)|✖|✖|✖|✖|✔|
+|Handle expression exception (except declaration expressions)|✖|✖|✖|✖|✔|
 
 ###### Method Start
 
@@ -332,18 +332,80 @@ Carburetor engine supports runtime events as per the below matrix:
 |Statement|✔|
 |Expression|✔|
 
+###### Handle method result
+
+> Only for non-void methods
+
+|Carburetor level|Supports this runtime event?|
+|---|---|
+|Error|✖|
+|Method|✔|
+|Statement|✔|
+|Expression|✔|
+
 ###### Method Exception
+
+|Carburetor level|Supports this runtime event?|
+|---|---|
+|Error|✔|
+|Method|✔|
+|Statement|✔|
+|Expression|✔|
 
 ###### Statement Start
 
+|Carburetor level|Supports this runtime event?|
+|---|---|
+|Error|✖|
+|Method|✖|
+|Statement|✔|
+|Expression|✔|
+
 ###### Statement End
 
-###### Handle method result
+|Carburetor level|Supports this runtime event?|
+|---|---|
+|Error|✖|
+|Method|✖|
+|Statement|✔|
+|Expression|✔|
 
 ###### Expression Start
 
+|Carburetor level|Supports this runtime event?|
+|---|---|
+|Error|✖|
+|Method|✖|
+|Statement|✖|
+|Expression|✔|
+
 ###### Expression End
+
+|Carburetor level|Supports this runtime event?|
+|---|---|
+|Error|✖|
+|Method|✖|
+|Statement|✖|
+|Expression|✔|
 
 ###### Handle expression result
 
-###### Handle Exception
+> Only for non-declaration expressions
+
+|Carburetor level|Supports this runtime event?|
+|---|---|
+|Error|✖|
+|Method|✖|
+|Statement|✖|
+|Expression|✔|
+
+###### Handle expression exception
+
+> Only for non-declaration expressions
+
+|Carburetor level|Supports this runtime event?|
+|---|---|
+|Error|✖|
+|Method|✖|
+|Statement|✖|
+|Expression|✔|
