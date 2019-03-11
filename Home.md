@@ -59,8 +59,8 @@ There are 5 possible values for the `carburetorLevel` annotation parameter:
 - `CarburetorLevel.NONE` - method is unmodified
 - `CarburetorLevel.ERROR` - corresponds to Exception handling transformation
 - `CarburetorLevel.METHOD` - corresponds to Method transformation
-- `CarburetorLevel.STATEMENT` - enables Statement transformation in addition to `BlackBoxLevel.METHOD` effect
-- `CarburetorLevel.EXPRESSION` - enables Expression transformation in addition to `BlackBoxLevel.METHOD` and `CarburetorLevel.STATEMENT` effects
+- `CarburetorLevel.STATEMENT` - enables Statement transformation in addition to `CarburetorLevel.METHOD` effect
+- `CarburetorLevel.EXPRESSION` - enables Expression transformation in addition to `CarburetorLevel.METHOD` and `CarburetorLevel.STATEMENT` effects
 
 ### Compilation phase
 
