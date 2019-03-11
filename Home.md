@@ -113,28 +113,14 @@ Before:
 After:
 ```groovy
 try {
-    bar 
+    bar (1)
 } 
 catch (java.lang.Exception automaticException) {
-    testEngine.methodException(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'), ['bar': bar ], automaticException)
+    (2) testEngine.methodException(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'), ['bar': bar ], automaticException)
     throw automaticException 
 } 
 finally { 
 } 
-```
-
-> This is one of the key functionalities of Carburetor - in this scenario there is practically no performance impact on normal application execution - however if unhandled exception occurs - we are now automatically aware of the Method Arguments which caused the exception.
-
-###### Transformation template
-
-```groovy
-try {
-    <original Method Code> (1)
-} 
-catch (java.lang.Exception automaticException) {
-    testEngine.methodException(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(<Method meta-data>), [<Method arguments map>], automaticException) (2)
-    throw automaticException 
-}
 ```
 
 1. Unmodified original method code
@@ -142,19 +128,15 @@ catch (java.lang.Exception automaticException) {
     * Method line and column start and end positions
     * Method declaring class name and method name
 
+> This is one of the key functionalities of Carburetor - in this scenario there is practically no performance impact on normal application execution - however if unhandled exception occurs - we are now automatically aware of the Method Arguments which caused the exception.
+
 > `visit` method is not called on method code and the AST traversing/transformation terminates at this stage
 
-##### `Method` level
-
-1. Method code is enclosed with Closure and Try/Catch statement
-2. Method code execution is preceded with handling of method arguments by Carburetor Engine
-3. Method code closure is passed to "executeMethod" which handles method result
-4. Any exception is handled by Carburetor Engine
-5. Finally method execution completion is handled (by Carburetor Engine regardless of whether it is due to unhandled exception or Return statement)
+##### `Method`-level transformation
 
 > Method arguments, result and exceptions are handled. Method code is not modified.
 
-###### Void methods
+###### Void methods example
 
 Before:
 ```groovy
@@ -166,19 +148,19 @@ Before:
 
 After:
 ```groovy
-testEngine.methodStart(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'), ['bar': bar ])
+(2) testEngine.methodStart(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'), ['bar': bar ])
 try {
-    bar 
+    bar (1)
 } 
 catch (java.lang.Exception automaticException) {
-    testEngine.methodException(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'), ['bar': bar ], automaticException)
+    (4) testEngine.methodException(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'), ['bar': bar ], automaticException)
     throw automaticException 
 } 
 finally { 
-    testEngine.methodEnd(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'))} 
+    (5) testEngine.methodEnd(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'))} 
 ```
 
-###### Non-void methods
+###### Non-void methods example
 
 Before:
 ```groovy
@@ -190,19 +172,25 @@ Before:
 
 After:
 ```groovy
-testEngine.methodStart(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'), ['bar': bar ])
+(2) testEngine.methodStart(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'), ['bar': bar ])
 try {
     testEngine.executeMethod({ java.lang.Object itVariableReplacement0 ->
-        bar 
-    }, thisInstance)
+        bar (1)
+    }, thisInstance) (3)
 } 
 catch (java.lang.Exception automaticException) {
-    testEngine.methodException(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'), ['bar': bar ], automaticException)
+    (4) testEngine.methodException(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'), ['bar': bar ], automaticException)
     throw automaticException 
 } 
 finally { 
-    testEngine.methodEnd(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'))} 
+    (5) testEngine.methodEnd(new io.infinite.supplies.ast.metadata.MetaDataMethodNode(8, 11, 5, 6, 'Foo', 'test'))} 
 ```
+
+1. Method code is enclosed with Closure (only in case of non-void methods) and Try/Catch statement
+2. Method code execution is preceded with handling of method arguments by Carburetor Engine
+3. Method code closure is passed to "executeMethod" which handles method result (only in case of non-void methods)
+4. Any exception is handled by Carburetor Engine
+5. Finally method execution completion is handled (by Carburetor Engine regardless of whether it is due to unhandled exception or Return statement)
 
 ##### `Statement` level
 
