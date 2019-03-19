@@ -121,6 +121,9 @@ There are 5 possible values for the `carburetorLevel` annotation parameter:
 - `CarburetorLevel.STATEMENT` - enables Statement transformation in addition to `CarburetorLevel.METHOD` effect
 - `CarburetorLevel.EXPRESSION` - enables Expression transformation in addition to `CarburetorLevel.METHOD` and `CarburetorLevel.STATEMENT` effects
 
+For description of the above transformations please refer to:
+* [Transformation Rules](#transformation-rules)
+
 ### Compilation phase
 
 #### Default Carburetor Level
